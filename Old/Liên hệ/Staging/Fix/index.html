@@ -1,0 +1,58 @@
+<style>
+  :root {
+    --contactTitle: '${configuration.contactTitle}';
+  }
+</style>
+
+<div class="fragment_contact">
+  <div class="contact-container">
+    <div class="contact-header header-title-desktop">
+      <div class="red-arrow"></div>
+      <span class="sub-title">${configuration.contactTitle}</span>
+    </div>
+    <h1 class="main-heading header-title-desktop">${configuration.mainHeading}</h1>
+
+    <div class="info-grid">
+      <div class="info-item office-section">
+        <span class="label-bold">${configuration.officeLabel}</span>
+        <div class="address-text">${configuration.officeAddress}</div>
+      </div>
+
+      <div class="info-item">
+        <span class="label-bold">${configuration.emailLabel}</span>
+        <a href="mailto:${configuration.emailValue}">${configuration.emailValue}</a>
+      </div>
+
+      <div class="info-item">
+        <span class="label-bold">${configuration.hotlineLabel}</span>
+        <p>Tel: ${configuration.telValue}</p>
+        <p>Fax: ${configuration.faxValue}</p>
+      </div>
+
+      <div class="info-item">
+        <span class="label-bold">${configuration.websiteLabel}</span>
+        <a href="https://${configuration.site1}">${configuration.site1}</a>
+        <a href="https://${configuration.site2}">${configuration.site2}</a>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="social-section">
+      <span class="social-label">${configuration.followLabel}</span>
+      <div class="social-icons">
+        <a href="${configuration.facebookUrl}" class="icon-circle">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="20" fill="#E31C2A"/>
+            <path d="M23.7188 20.5H21.375V27.5H18.25V20.5H15.6875V17.625H18.25V15.4062C18.25 12.9062 19.75 11.5 22.0312 11.5C23.125 11.5 24.2812 11.7188 24.2812 11.7188V14.1875H23C21.75 14.1875 21.375 14.9375 21.375 15.75V17.625H24.1562L23.7188 20.5Z" fill="white"/>
+          </svg>
+        </a>
+        <a href="${configuration.youtubeUrl}" class="icon-circle">
+          <svg width="44" height="39" viewBox="0 0 44 39" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M30.1562 14.9062C30.5312 16.2188 30.5312 19.0312 30.5312 19.0312C30.5312 19.0312 30.5312 21.8125 30.1562 23.1562C29.9688 23.9062 29.375 24.4688 28.6562 24.6562C27.3125 25 22 25 22 25C22 25 16.6562 25 15.3125 24.6562C14.5938 24.4688 14 23.9062 13.8125 23.1562C13.4375 21.8125 13.4375 19.0312 13.4375 19.0312C13.4375 19.0312 13.4375 16.2188 13.8125 14.9062C14 14.1562 14.5938 13.5625 15.3125 13.375C16.6562 13 22 13 22 13C22 13 27.3125 13 28.6562 13.375C29.375 13.5625 29.9688 14.1562 30.1562 14.9062ZM20.25 21.5625L24.6875 19.0312L20.25 16.5V21.5625Z" fill="white"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

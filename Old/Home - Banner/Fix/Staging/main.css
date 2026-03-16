@@ -1,0 +1,966 @@
+/* ===============================
+   ROOT CONTAINER (ISOLATION)
+================================ */
+.homepage-hero {
+  width: 100%;
+  font-family: "Inter", Arial, sans-serif;
+  position: relative;
+  min-height: 100vh;
+}
+
+/* ===============================
+     HERO SLIDER
+  ================================ */
+.homepage-hero .hero-slider {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding-bottom: 120px;
+  overflow: hidden;
+}
+
+/* ===============================
+     SLIDES
+  ================================ */
+.homepage-hero .slides {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.homepage-hero .slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+.homepage-hero .slide.active {
+  opacity: 1;
+}
+
+/* ===============================
+     OVERLAY
+  ================================ */
+.homepage-hero .hero-slider::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  /*background: linear-gradient(
+      rgba(0, 0, 0, 0.45),
+      rgba(0, 0, 0, 0.65)
+    );*/
+  z-index: 2;
+}
+
+/* ===============================
+     TITLE / DESCRIPTION (FIGMA FIX)
+  ================================ */
+
+.homepage-hero .content {
+  position: relative;
+  z-index: 5;
+  margin: 230px auto 0;
+  text-align: center;
+  color: #ffffff;
+  padding: 0 16px;
+
+  /* ❌ bỏ max-width ở đây */
+  max-width: none;
+}
+
+/* TITLE */
+.homepage-hero .content h1 {
+  max-width: 769px;
+  /* 👈 đúng Figma */
+  margin: 0 auto 16px;
+
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 60px;
+  font-weight: 700;
+  line-height: 74px;
+
+  white-space: pre-line;
+  /* 👈 cho phép xuống dòng từ data-title */
+}
+
+/* DESCRIPTION */
+.homepage-hero .content p {
+  max-width: 768px;
+  /* 👈 đúng Figma */
+  margin: 0 auto;
+
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 30px;
+  color: #ffffff;
+}
+
+/* ===============================
+     ARROWS
+  ================================ */
+.homepage-hero .nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 6;
+  background: transparent;
+  border: none;
+  font-size: 32px;
+  color: #FFFFFF;
+  cursor: pointer;
+}
+
+.homepage-hero .prev {
+  left: 24px;
+}
+
+.homepage-hero .next {
+  right: 24px;
+}
+
+/* ===============================
+     STATIC VEC SECTION
+  ================================ */
+.homepage-hero .vec-section {
+  position: relative;
+  width: 100%;
+  z-index: 7;
+  padding: 0px 0 100px;
+  margin-top: 30px;
+}
+
+/* ===============================
+     TABS – FIGMA MATCH 1:1
+  ================================ */
+
+.vec-tabs {
+  width: 964px;
+  height: 56px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns:
+    auto 30px auto 30px auto 30px auto;
+
+  align-items: center;
+
+  background: #007AC5;
+  border-radius: 16px 16px 0 0;
+}
+
+.homepage-hero .vec-search input::placeholder {
+  color: #d3d2d0;
+  opacity: 1;
+  /* Firefox */
+}
+
+/* TAB */
+.vec-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  white-space: nowrap;
+  text-transform: uppercase;
+
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+}
+
+/* ICON */
+.vec-tab .icon img {
+  width: 18px;
+  height: 18px;
+  opacity: 0.4;
+}
+
+/* DIVIDER COLUMN */
+.vec-divider {
+  display: flex;
+  justify-content: center;
+}
+
+.vec-divider::before {
+  content: "";
+  width: 1px;
+  height: 30px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ACTIVE */
+.vec-tab.active {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.vec-tab.active .icon img {
+  opacity: 1;
+}
+
+/* HOVER */
+.vec-tab:hover {
+  color: #ffffff;
+}
+
+.vec-tab:hover .icon img {
+  opacity: 1;
+}
+
+
+/* ===============================
+     SEARCH
+  ================================ */
+.homepage-hero .vec-search {
+  max-width: 1056px;
+  height: 80px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  border-radius: 15.27px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(6px);
+}
+
+.homepage-hero .vec-search input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #fff;
+  outline: none;
+  margin-left: 10px;
+}
+
+.homepage-hero .vec-search input::placeholder {
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.homepage-hero .vec-search img {
+  /*background-color: #E31C2A;*/
+  height: 18px;
+  margin: 10 auto;
+  border-radius: 10px;
+}
+
+.homepage-hero .vec-search .search-btn img {
+  background-color: #E31C2A;
+  height: 42px;
+  margin: auto;
+  padding: 9px;
+  border-radius: 10px;
+}
+
+/* ===============================
+     INFO SECTION (ROOT POSITIONED)
+  ================================ */
+.homepage-hero .vec-info {
+  position: absolute;
+  bottom: 52px;
+  /* ✅ from ROOT */
+  left: 50%;
+  transform: translateX(-50%) !important;
+
+  max-width: 1100px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  text-align: center;
+  color: #fff;
+  z-index: 6;
+}
+
+.homepage-hero .vec-info-item {
+  text-align: left;
+}
+
+.homepage-hero .vec-info-item::before {
+  content: "";
+  display: block;
+  width: 230px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.4);
+  margin: 0 0 10px 0;
+}
+
+.homepage-hero .vec-info .vec-info-item {
+  color: #FFF;
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+.homepage-hero .vec-info-item.active::before {
+  width: 230px;
+  background: #00AFFB;
+}
+
+.homepage-hero .vec-tab .icon img {
+  display: block;
+  font-size: 16px;
+  margin: auto;
+  margin-bottom: 6px;
+}
+
+/* ===============================
+     RESPONSIVE
+  ================================ */
+
+
+/* ===============================
+   CSS mới
+================================ */
+/* Container chính */
+.search-container {
+  position: relative;
+  /* Quan trọng để gợi ý canh theo input */
+  width: 100%;
+  max-width: 600px;
+}
+
+/* Phần bọc input và icon */
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.2);
+  /* Độ trong suốt như hình */
+  border-radius: 8px;
+  padding: 10px 15px;
+}
+
+/* Fix lỗi icon bị co */
+.input-wrapper i,
+.input-wrapper .icon-location {
+  flex-shrink: 0;
+  /* Ngăn không cho icon bị co lại */
+  margin-right: 10px;
+  width: 20px;
+  /* Điều chỉnh theo kích thước thật của icon */
+  height: 20px;
+}
+
+/* Hiển thị gợi ý tìm kiếm */
+.search-box {
+  position: relative;
+  width: 100%;
+}
+
+#searchInput {
+  width: 100%;
+  height: 48px;
+  border-radius: 10px;
+  padding: 0 16px;
+  border: none;
+  outline: none;
+}
+
+
+
+#suggestions[hidden] {
+  display: none;
+}
+
+.suggestion-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #333;
+  border-bottom: 1px solid #eee;
+}
+
+.suggestion-item:last-child {
+  border-bottom: none;
+}
+
+.suggestion-item:hover {
+  background-color: #f3f6fb;
+}
+
+/* #suggestions {
+    position: absolute;    
+    top:58%;
+    left: 0;
+    width: 100%;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+    z-index: 99999;
+    overflow: hidden;  
+    max-height: 240px;
+    overflow-y: auto;
+    overflow-x: hidden;
+  } */
+
+#suggestions {
+  position: absolute;
+  top: 58%;
+  left: 22%;
+  width: 56.5%;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+  z-index: 99999;
+  overflow: hidden;
+  max-height: 240px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  justify-content: cencenter;
+}
+
+
+/* ===============================
+   RESPONSIVE - EXTRA SMALL (≤360px)
+================================ */
+@media (max-width: 393px) {
+  .suggestion-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #333;
+    border-bottom: 1px solid #eee;
+  }
+
+  .suggestion-item:last-child {
+    border-bottom: none;
+  }
+
+  .suggestion-item:hover {
+    background-color: #f3f6fb;
+  }
+
+  #suggestions {
+    position: absolute;
+    top: 58%;
+    left: 22%;
+    width: 56.5%;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+    z-index: 99999;
+    overflow: hidden;
+    max-height: 240px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    justify-content: cencenter;
+  }
+
+  .homepage-hero .vec-section {
+    position: relative;
+    width: 100%;
+    z-index: 7 !important;
+    padding: 0px 0 100px;
+    margin-top: 30px;
+  }
+
+
+  .homepage-hero .content h1 {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .homepage-hero .content p {
+    font-size: 13px;
+    line-height: 20px;
+  }
+
+  .homepage-hero .vec-tab {
+    font-size: 8px;
+    padding: 8px 2px;
+  }
+
+  .homepage-hero .vec-tab .icon img {
+    width: 16px;
+    height: 16px;
+  }
+
+  .homepage-hero {
+    --line-width: 45px;
+    --line-gap: 5px;
+  }
+
+  /* // Mới */
+
+  .suggestion-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #333;
+    border-bottom: 1px solid #eee;
+  }
+
+  .suggestion-item:last-child {
+    border-bottom: none;
+  }
+
+  .suggestion-item:hover {
+    background-color: #f3f6fb;
+  }
+
+    #suggestions {
+        position: absolute;
+        top: 58%;
+        left: 15px;
+        width: 92%;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+        z-index: 99999;
+        overflow: hidden;
+        max-height: 240px;
+        overflow-y: auto;
+        overflow-x: hidden;
+        justify-content: cencenter;
+    }
+
+}
+
+/* =====================================================
+     TABLET (≤ 1024px)
+  ===================================================== */
+@media (max-width: 1024px) {
+  .suggestion-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #333;
+    border-bottom: 1px solid #eee;
+  }
+
+  .suggestion-item:last-child {
+    border-bottom: none;
+  }
+
+  .suggestion-item:hover {
+    background-color: #f3f6fb;
+  }
+
+  #suggestions {
+    position: absolute;
+    top: 58%;
+    left: 22%;
+    width: 56.5%;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+    z-index: 99999;
+    overflow: hidden;
+    max-height: 240px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    justify-content: cencenter;
+  }
+
+  .homepage-hero .vec-section {
+    position: relative;
+    width: 100%;
+    z-index: 7 !important;
+    padding: 0px 0 100px;
+    margin-top: 30px;
+  }
+
+  .homepage-hero,
+  .homepage-hero .hero-slider {
+    min-height: 90vh;
+  }
+
+  .homepage-hero .content {
+    position: relative;
+    z-index: 5;
+
+    width: 769px;
+    /* 🔥 FIX CỨNG THEO FIGMA */
+    margin: 40vh auto 0;
+    /* bớt cao hơn 45vh */
+    text-align: center;
+    color: #ffffff;
+    padding: 0;
+  }
+
+  .homepage-hero .content h1 {
+    font-family: "Inter", Arial, sans-serif;
+    font-size: 60px;
+    font-weight: 700;
+    line-height: 74px;
+    /* 🔥 QUAN TRỌNG */
+    margin: 0 0 16px 0;
+
+    white-space: pre-line;
+    /* 🔥 giữ xuống dòng từ data-title */
+  }
+
+  .homepage-hero .content p {
+    width: 768px;
+    /* 🔥 đúng frame Figma */
+    margin: 0 auto;
+
+    font-size: 19px;
+    font-weight: 500;
+    line-height: 30px;
+    /* 🔥 đúng Figma */
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .homepage-hero .vec-tabs {
+    max-width: 100%;
+    border-radius: 6px;
+  }
+
+  .homepage-hero .vec-search {
+    max-width: 100%;
+    padding: 10px;
+  }
+
+  .homepage-hero .vec-info {
+    max-width: 90%;
+    gap: 16px;
+  }
+}
+
+/* ===============================
+   RESPONSIVE - MOBILE (≤768px)
+================================ */
+@media (max-width: 768px) {
+  .homepage-hero .vec-section {
+    position: relative;
+    width: 100%;
+    z-index: 7 !important;
+    padding: 0px 0 100px;
+    margin-top: 30px;
+  }
+
+  .homepage-hero,
+  .homepage-hero .hero-slider {
+    min-height: 90vh;
+    padding-bottom: 10px;
+  }
+
+  /* CONTENT - FIXED HEIGHT & CENTERED */
+  .homepage-hero .content {
+    position: relative;
+    /* 🔥 GIỮ FLOW */
+    margin: 25vh auto 0;
+    /* 👈 thấp hơn desktop */
+    padding: 0 16px;
+    width: 100%;
+    max-width: 90%;
+    text-align: center;
+  }
+
+  .homepage-hero .content h1 {
+    font-size: 36px;
+    line-height: 44px;
+    max-width: 100%;
+  }
+
+  .homepage-hero .content p {
+    font-size: 16px;
+    line-height: 26px;
+    max-width: 100%;
+  }
+
+  /* HIDE ARROWS */
+  .homepage-hero .prev,
+  .homepage-hero .next {
+    display: none;
+  }
+
+  .homepage-hero .vec-section {
+    position: relative;
+    margin: 32px auto 0;
+    padding: 0 16px;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* TABS - FORCE 4 IN ONE ROW */
+  .homepage-hero .vec-tabs {
+    display: flex !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    width: calc(100% - 20px);
+    height: auto;
+    max-height: 65px;
+    margin: 0 auto;
+    border-radius: 15px;
+    overflow: hidden;
+    gap: 0;
+    box-sizing: border-box;
+    align-items: start;
+  }
+
+  /* HIDE DIVIDERS */
+  .homepage-hero .vec-divider {
+    width: 1px;
+    height: 70px;
+    align-items: center;
+  }
+
+  .vec-divider::before {
+    width: 1px;
+    height: 45px;
+  }
+
+  .homepage-hero .vec-tab {
+    min-width: 0 !important;
+    padding: 10px 5px;
+    font-size: 10px;
+    line-height: 1.3;
+    text-align: center;
+    border-radius: 15px;
+    white-space: normal;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    width: 25%;
+  }
+
+  .homepage-hero .vec-tab .icon {
+    display: block;
+    margin: 0 auto 4px;
+  }
+
+  .homepage-hero .vec-tab .icon img {
+    width: 20px;
+    height: 20px;
+    display: block;
+    margin: 0 auto;
+  }
+
+  /* SEARCH */
+  .homepage-hero .vec-search {
+    width: calc(100% - 20px);
+    margin: 0 auto;
+    height: 60px;
+    max-height: 65px;
+    padding: 8px;
+    border-radius: 15px;
+    box-sizing: border-box;
+  }
+
+  .homepage-hero .vec-search input {
+    font-size: 16px;
+    margin-left: 8px;
+  }
+
+  .homepage-hero .vec-search input::placeholder {
+    font-size: 14px;
+  }
+
+  .homepage-hero .vec-search .search-btn img {
+    height: 36px;
+    padding: 8px;
+  }
+
+  /* INFO - HIDE ON MOBILE */
+  .homepage-hero .vec-info {
+    display: none;
+  }
+
+  /* 4 INDICATOR LINES */
+  .homepage-hero {
+    --line-width: 60px;
+    --line-gap: 8px;
+    --line-height: 2px;
+  }
+
+  .homepage-hero::before {
+    content: "";
+    position: absolute;
+    bottom: 27px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 7;
+    height: var(--line-height);
+    width: calc((var(--line-width) * 4) + (var(--line-gap) * 3));
+    background:
+      linear-gradient(#00b3ff, #00b3ff) 0 0 / var(--line-width) var(--line-height) no-repeat,
+      linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6)) calc(var(--line-width) + var(--line-gap)) 0 / var(--line-width) var(--line-height) no-repeat,
+      linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6)) calc((var(--line-width) + var(--line-gap)) * 2) 0 / var(--line-width) var(--line-height) no-repeat,
+      linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6)) calc((var(--line-width) + var(--line-gap)) * 3) 0 / var(--line-width) var(--line-height) no-repeat;
+  }
+
+  .suggestion-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #333;
+    border-bottom: 1px solid #eee;
+  }
+
+  .suggestion-item:last-child {
+    border-bottom: none;
+  }
+
+  .suggestion-item:hover {
+    background-color: #f3f6fb;
+  }
+
+    #suggestions {
+        position: absolute;
+        top: 58%;
+        left: 15px;
+        width: 92%;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+        z-index: 99999;
+        overflow: hidden;
+        max-height: 240px;
+        overflow-y: auto;
+        overflow-x: hidden;
+        justify-content: cencenter;
+    }
+}
+
+/* ===============================
+   RESPONSIVE - SMALL MOBILE (≤480px)
+================================ */
+@media (max-width: 1292px){
+	.hero-slider .content #description{
+	  font-size: 16px;
+	}
+}
+
+@media (max-width: 480px) {
+  .suggestion-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #333;
+    border-bottom: 1px solid #eee;
+  }
+
+  .suggestion-item:last-child {
+    border-bottom: none;
+  }
+
+  .suggestion-item:hover {
+    background-color: #f3f6fb;
+  }
+
+    #suggestions {
+        position: absolute;
+        top: 58%;
+        left: 15px;
+        width: 92%;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+        z-index: 99999;
+        overflow: hidden;
+        max-height: 240px;
+        overflow-y: auto;
+        overflow-x: hidden;
+        justify-content: cencenter;
+    }
+
+	.homepage-hero{padding-bottom: 0px !important;}
+  .homepage-hero .vec-section {
+    position: relative;
+    width: 100%;
+    z-index: 7 !important;
+    padding: 0px 0 100px;
+    margin-top: 30px;
+  }
+
+  .homepage-hero,
+  .homepage-hero .hero-slider {
+    min-height: 80vh;
+  }
+
+  /* CONTENT - FIXED HEIGHT & CENTERED */
+  .homepage-hero .content {
+    margin-top: 25vh;
+  }
+
+  .homepage-hero .content h1 {
+    font-size: 24px;
+    line-height: 30px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .homepage-hero .content p {
+    font-size: 14px;
+    line-height: 22px;
+    font-weight: 500;
+    width: 90%;
+  }
+
+  /* VEC SECTION - ADJUST POSITION */
+  .homepage-hero .vec-section {
+    margin-top: 24px;
+  }
+
+  /* TABS - FIXED HEIGHT & BORDER RADIUS */
+  .homepage-hero .vec-tabs {
+    height: 65px;
+    border-radius: 15px;
+    width: calc(100% - 32px);
+    margin: 0 auto;
+  }
+
+  /* TABS - SMALLER TEXT */
+  .homepage-hero .vec-tab {
+    font-size: 10px;
+    gap: 2px;
+  }
+
+  .homepage-hero .vec-tab .icon img {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* SEARCH - MATCH TABS WIDTH & BORDER RADIUS */
+  .homepage-hero .vec-search {
+    height: 65px;
+    border-radius: 15px 15px;
+    width: calc(100% - 32px);
+    margin: 0 auto;
+  }
+
+  .homepage-hero .vec-search input {
+    font-size: 14px;
+  }
+
+  .homepage-hero .vec-search input::placeholder {
+    font-size: 13px;
+  }
+
+  .homepage-hero .vec-search .search-btn img {
+    height: 32px;
+    padding: 7px;
+  }
+
+  /* INDICATOR LINES - SMALLER */
+  .homepage-hero {
+    --line-width: 50px;
+    --line-gap: 6px;
+  }
+}

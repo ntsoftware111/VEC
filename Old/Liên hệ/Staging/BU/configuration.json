@@ -1,0 +1,115 @@
+{
+  "fieldSets": [
+    {
+      "label": "Title",
+      "fields": [
+        {
+          "name": "Title1",
+          "label": "Title1",
+          "type": "text",
+          "defaultValue": "VEC Consultant"
+        },
+        {
+          "name": "Title2",
+          "label": "Title2",
+          "type": "text",
+          "defaultValue": "VEC Consultant"
+        },
+				{
+          "name": "Title3",
+          "label": "Title3",
+          "type": "text",
+          "defaultValue": "VEC Consultant"
+        },
+        {
+          "name": "Title4",
+          "label": "Title4",
+          "type": "text",
+          "defaultValue": "VEC Consultant"
+        },
+				{
+          "name": "TitleSecond1",
+          "label": "TitleSecond1",
+          "type": "text",
+          "defaultValue": "Công ty Cổ phần Tư vấn Đường cao tốc Việt Nam"
+        },
+        {
+          "name": "TitleSecond2",
+          "label": "TitleSecond2",
+          "type": "text",
+          "defaultValue": "Công ty Cổ phần Tư vấn Đường cao tốc Việt Nam"
+        },
+				{
+          "name": "TitleSecond3",
+          "label": "TitleSecond3",
+          "type": "text",
+          "defaultValue": "Công ty Cổ phần Tư vấn Đường cao tốc Việt Nam"
+        },
+        {
+          "name": "TitleSecond4",
+          "label": "TitleSecond4",
+          "type": "text",
+          "defaultValue": "Công ty Cổ phần Tư vấn Đường cao tốc Việt Nam"
+        }
+      ]
+    },
+		{
+      "label": "Desciption",
+      "fields": [
+        {
+          "name": "Desciption1",
+          "label": "Desciption1",
+          "type": "text",
+          "defaultValue": "Kiến tạo cao tốc Dẫn lối tương lai"
+        },
+        {
+          "name": "Desciption2",
+          "label": "Desciption2",
+          "type": "text",
+          "defaultValue": "Chuyên gia tư vấn cho những công trình chiến lược"
+        },
+				{
+          "name": "Desciption3",
+          "label": "Desciption3",
+          "type": "text",
+          "defaultValue": "Kết nối hôm nay Phát triển mai sau"
+        },
+        {
+          "name": "Desciption4",
+          "label": "Desciption4",
+          "type": "text",
+          "defaultValue": "Chuẩn mực cho mọi Công trình"
+        }
+      ]
+    },
+		{
+      "label": "SlideBanner",
+      "fields": [
+        {
+          "name": "SlideBanner1",
+          "label": "SlideBanner1",
+          "type": "text",
+          "defaultValue": "/documents/180219/0/Banner_1"
+        },
+        {
+          "name": "SlideBanner2",
+          "label": "SlideBanner2",
+          "type": "text",
+          "defaultValue": "/documents/180219/0/Banner_2"
+        },
+				{
+          "name": "SlideBanner3",
+          "label": "SlideBanner3",
+          "type": "text",
+          "defaultValue": "/documents/180219/0/Banner_3"
+        },
+        {
+          "name": "SlideBanner4",
+          "label": "SlideBanner4",
+          "type": "text",
+          "defaultValue": "/documents/180219/0/Banner_4"
+        }
+      ]
+    }
+  ]
+}

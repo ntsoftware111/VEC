@@ -1,0 +1,590 @@
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.css"
+/>
+
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick-theme.min.css"
+/>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script
+  src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js">
+</script>
+
+<#if entries?has_content>
+
+<style>
+	
+	.hp-news-content-wrapper{
+	padding-top: 120px;
+		padding-bottom: 120px;
+	}
+.vec-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-auto-rows: 240px;
+    gap: 20px;
+	font-family: 'Inter', sans-serif;
+}
+
+.vec-mobile-wrapper {
+    display: none !important;
+}
+
+.vec-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 6px;
+    border: 1px solid #2DBFFF80;
+    background: #000;
+}
+
+.vec-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 12px;
+    background: linear-gradient(to bottom, #003B5500 0%, #003B55E6 90%);
+    pointer-events: none;
+}
+
+.vec-title-video {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.vec-date {
+    color: #ddd;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.vec-big-left {
+    grid-row: span 2;
+}
+
+.vec-big-right {
+    grid-row: span 2;
+}
+
+.vec-cta {
+    background: #0a86c9;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    padding: 20px;
+}
+
+.vec-cta h3 {
+    margin: 0 0 8px;
+    font-size: 28px;
+	font-weight: bold;
+}
+
+.vec-cta p {
+    margin: 0 0 14px;
+    font-size: 18px;
+	font-weight: 500;
+}
+
+.vec-cta a {
+    background: #e63946;
+    color: #fff;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.vec-video-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 99999;
+    padding: 20px;
+}
+
+.vec-video-modal.active {
+    display: block;
+}
+
+.vec-modal-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 1000px;
+    background: #fff;
+    border-radius: 6px;
+    overflow: hidden;
+    padding: 20px;
+}
+
+.vec-modal-close {
+    position: absolute;
+	  top: 1px;
+    right: 1px;
+    background-color: red;
+    border: none;
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+    width: 25px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-weight: 700;
+    z-index: 999;
+}
+
+.vec-modal-close:hover {
+    background: #0090CF;
+    color: #fff;
+}
+
+.vec-modal-title {
+    margin: 20px 0px 0px 0px;
+    padding: 0;
+    color: #333;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.vec-modal-iframe {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%;
+}
+
+.vec-modal-iframe iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+@media (max-width: 768px) {
+	.hp-news-content-wrapper {
+		display: none;
+	}
+    .vec-grid {
+        display: none;
+    }
+
+    .vec-mobile-wrapper {
+        display: block !important;
+        width: 100%;
+        max-width: 340px;
+        margin: 0 auto;
+        padding: 0;
+			padding-top: 50px;
+			padding-bottom: 85px;
+        box-sizing: border-box;
+    }
+
+    .vec-mobile-slider {
+        width: 340px !important;
+        margin: 0 auto;
+    }
+
+    .vec-mobile-slider .slick-list {
+        width: 340px !important;
+        height: 240px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .vec-mobile-slider .slick-track {
+        display: flex !important;
+    }
+
+    .vec-mobile-slider .slick-slide {
+        width: 340px !important;
+        height: 240px !important;
+    }
+
+    .vec-mobile-slider .slick-slide > div {
+        width: 340px !important;
+        height: 240px !important;
+    }
+
+    .vec-mobile-item {
+        position: relative;
+        width: 340px !important;
+        height: 240px !important;
+        border-radius: 6px;
+        overflow: hidden;
+        background: #000;
+        border: 1px solid #2DBFFF80;
+    }
+
+    .vec-media {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    .vec-mobile-overlay {
+        position: absolute;
+        inset: 0;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        background: linear-gradient(
+            to bottom,
+            rgba(0,0,0,0.15),
+            rgba(0,0,0,0.85)
+        );
+        pointer-events: none;
+    }
+
+    .vec-mobile-title {
+        color: #fff;
+        font-size: 17px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 6px;
+    }
+
+    .vec-mobile-date {
+        color: #ddd;
+        font-size: 13px;
+    }
+
+    .slick-dots {
+        bottom: -28px;
+    }
+
+    .slick-dots li button:before {
+        font-size: 10px;
+        color: #ccc;
+    }
+
+    .slick-dots li.slick-active button:before {
+        color: #00a8e8;
+    }
+
+    .vec-mobile-header {
+        display: block;
+        text-align: center;
+        margin-bottom: 14px;
+    }
+
+    .vec-mobile-header h2 {
+        font-size: 18px;
+        font-weight: 700;
+        color: #ffffff;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 20px;
+    }
+
+    .vec-mobile-cta {
+        margin-top: 50px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .vec-mobile-cta a {
+        background: #e11d2e;
+        color: #fff;
+        padding: 16px 28px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: 700;
+    }
+
+    .vec-video-modal {
+        padding: 10px;
+    }
+    
+    .vec-modal-content {
+        width: 95%;
+    }
+}
+</style>
+<div class="hp-news-content-wrapper">
+	
+<div class="vec-grid">
+
+<#assign index = 0 />
+
+<#list entries as entry>
+    <#assign assetRenderer = entry.getAssetRenderer() />
+    <#assign article = assetRenderer.getArticle() />
+    <#assign xml = saxReaderUtil.read(article.getContentByLocale(locale)) />
+
+    <#assign videoURL = xml.valueOf("//dynamic-element[@field-reference='videoURL']/dynamic-content/text()") />
+
+    <#if videoURL?has_content>
+
+        <#assign title = xml.valueOf("//dynamic-element[@field-reference='title']/dynamic-content/text()") />
+        <#assign date = xml.valueOf("//dynamic-element[@field-reference='date']/dynamic-content/text()") />
+
+        <#assign embedURL = videoURL />
+        <#if videoURL?contains("watch?v=")>
+            <#assign embedURL = "https://www.youtube.com/embed/" + videoURL?split("watch?v=")[1]?split("&")[0] />
+        <#elseif videoURL?contains("youtu.be/")>
+            <#assign embedURL = "https://www.youtube.com/embed/" + videoURL?split("youtu.be/")[1]?split("?")[0] />
+        </#if>
+
+        <#if index == 0>
+            <div class="vec-card vec-big-left">
+        <#elseif index == 1>
+            <div class="vec-card">
+        <#elseif index == 2>
+            <div class="vec-card">
+        <#elseif index == 3>
+            <div class="vec-cta">
+                <div>
+                    <h3>GÓC NHÌN VEC</h3>
+                    <p>Nổi bật trong tuần</p>
+                    <a href="/web/guest/trangchu/tintuc/video">XEM THÊM</a>
+                </div>
+            </div>
+            <div class="vec-card vec-big-right">
+        <#elseif index == 4>
+            <div class="vec-card">
+        <#elseif index == 5>
+            <div class="vec-card">
+        <#else>
+            <#break>
+        </#if>
+
+        <#assign videoID = embedURL?replace("https://www.youtube.com/embed/", "") />
+
+        <div class="vec-video-wrapper" data-video-id="${videoID}" data-embed-url="${embedURL}" data-title="${title}" style="position: relative; width: 100%; height: 100%; background: #000; cursor: pointer;">
+            <img src="https://img.youtube.com/vi/${videoID}/hqdefault.jpg" 
+                 onerror="this.src='https://img.youtube.com/vi/${videoID}/mqdefault.jpg'"
+                 alt="${title}"
+                 style="width: 100%; height: 100%; object-fit: cover;">
+            
+            <div style="position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; background: #0090CF; border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 5; pointer-events: none;">
+                <img src="https://res.cloudinary.com/drwairjk5/image/upload/v1767609285/Variant3_e7bc0u.svg" 
+                     alt="Play" 
+                     style="width: 24px; height: 24px;">
+            </div>
+        </div>
+
+        <div class="vec-overlay">
+            <div class="vec-title-video">${title}</div>
+            <div class="vec-date">Video · ${date}</div>
+        </div>
+
+        </div>
+
+        <#assign index = index + 1 />
+
+    </#if>
+</#list>
+
+</div>
+	</div>
+<div class="vec-mobile-wrapper">
+    <div class="vec-mobile-header">
+        <h2>GÓC NHÌN GIAO THÔNG</h2>
+    </div>
+    
+    <div class="vec-mobile-slider">
+        <#assign mIndex = 0 />
+
+        <#list entries as entry>
+            <#assign assetRenderer = entry.getAssetRenderer() />
+            <#assign article = assetRenderer.getArticle() />
+            <#assign xml = saxReaderUtil.read(article.getContentByLocale(locale)) />
+
+            <#assign videoURL = xml.valueOf("//dynamic-element[@field-reference='videoURL']/dynamic-content/text()") />
+
+            <#if videoURL?has_content && mIndex < 5>
+
+                <#assign title = xml.valueOf("//dynamic-element[@field-reference='title']/dynamic-content/text()") />
+                <#assign date = xml.valueOf("//dynamic-element[@field-reference='date']/dynamic-content/text()") />
+
+                <#assign embedURL = videoURL />
+                <#if videoURL?contains("watch?v=")>
+                    <#assign embedURL = "https://www.youtube.com/embed/" + videoURL?split("watch?v=")[1]?split("&")[0] />
+                <#elseif videoURL?contains("youtu.be/")>
+                    <#assign embedURL = "https://www.youtube.com/embed/" + videoURL?split("youtu.be/")[1]?split("?")[0] />
+                </#if>
+
+                <div class="vec-mobile-item">
+                    <div class="vec-media">
+                        <#assign videoID = embedURL?replace("https://www.youtube.com/embed/", "") />
+                        
+                        <div class="vec-video-wrapper-mobile" data-video-id="${videoID}" data-embed-url="${embedURL}" data-title="${title}" style="position: absolute; inset: 0; cursor: pointer; background: #000;">
+                            <img src="https://img.youtube.com/vi/${videoID}/hqdefault.jpg" 
+                                 onerror="this.src='https://img.youtube.com/vi/${videoID}/mqdefault.jpg'"
+                                 alt="${title}"
+                                 style="width: 100%; height: 100%; object-fit: cover;">
+                            
+                            <div style="position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; background: #0090CF; border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 5; pointer-events: none;">
+                                <img src="https://res.cloudinary.com/drwairjk5/image/upload/v1767609285/Variant3_e7bc0u.svg" 
+                                     alt="Play" 
+                                     style="width: 24px; height: 24px;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="vec-mobile-overlay">
+                        <div class="vec-mobile-title">${title}</div>
+                        <div class="vec-mobile-date">Video · ${date}</div>
+                    </div>
+                </div>
+
+                <#assign mIndex = mIndex + 1 />
+
+            </#if>
+        </#list>
+    </div>
+    
+    <div class="vec-mobile-cta">
+        <a href="/web/guest/trangchu/tintuc/video">XEM THÊM</a>
+    </div>
+</div>
+
+</#if>
+					
+<div id="homepage-news"></div>
+
+<script>
+(function () {
+    function init() {
+        var modal = document.createElement('div');
+			  const parent = document.getElementById("homepage-news");
+        modal.className = 'vec-video-modal';
+        modal.innerHTML = '<div class="vec-modal-content"><button class="vec-modal-close">×</button><div class="vec-modal-iframe"></div><h3 class="vec-modal-title"></h3></div>';
+			  if(parent) parent.appendChild(modal);
+        var modalIframe = modal.querySelector('.vec-modal-iframe');
+        var modalTitle = modal.querySelector('.vec-modal-title');
+        var closeBtn = modal.querySelector('.vec-modal-close');
+
+        function closeModal() {
+            modal.classList.remove('active');
+            modalIframe.innerHTML = '';
+            modalTitle.textContent = '';
+            document.body.style.overflow = '';
+        }
+
+        function openModal(embedUrl, title) {
+            if (title) {
+                modalTitle.textContent = title;
+                modalTitle.style.display = 'block';
+            } else {
+                modalTitle.style.display = 'none';
+            }
+            
+            var iframe = document.createElement('iframe');
+            iframe.src = embedUrl + '?controls=1&modestbranding=1&rel=0&enablejsapi=1';
+            iframe.allow = 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+            iframe.allowFullscreen = true;
+            
+            modalIframe.innerHTML = '';
+            modalIframe.appendChild(iframe);
+            
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        closeBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            closeModal();
+        });
+
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && modal.classList.contains('active')) {
+                closeModal();
+            }
+        });
+
+        var desktopVideos = document.querySelectorAll('.vec-video-wrapper');
+        
+        desktopVideos.forEach(function(wrapper) {
+            wrapper.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                var embedUrl = this.getAttribute('data-embed-url');
+                var title = this.getAttribute('data-title');
+                if (embedUrl) {
+                    openModal(embedUrl, title);
+                }
+            });
+        });
+
+        var mobileVideos = document.querySelectorAll('.vec-video-wrapper-mobile');
+        
+        mobileVideos.forEach(function(wrapper) {
+            wrapper.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                var embedUrl = this.getAttribute('data-embed-url');
+                var title = this.getAttribute('data-title');
+                if (embedUrl) {
+                    openModal(embedUrl, title);
+                }
+            });
+        });
+
+        var slider = document.querySelector('.vec-mobile-slider');
+        if (slider && typeof $ !== 'undefined' && $.fn.slick) {
+            setTimeout(function() {
+                if ($(slider).hasClass('slick-initialized')) {
+                    $(slider).slick('unslick');
+                }
+                
+                $(slider).css('width', '340px');
+                $(slider).find('.vec-mobile-item').css({
+                    'width': '340px',
+                    'height': '240px'
+                });
+                
+                $(slider).slick({
+                    dots: true,
+                    arrows: false,
+                    infinite: true,
+                    slidesToShow: 1,
+                    slidesToScroll: 1,
+                    adaptiveHeight: false,
+                    centerMode: false,
+                    variableWidth: false
+                });
+                
+                setTimeout(function() {
+                    $(slider).find('.slick-slide').css('width', '340px');
+                }, 50);
+            }, 200);
+        }
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+})();
+</script>

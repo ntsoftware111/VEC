@@ -1,0 +1,160 @@
+{
+  "fieldSets": [
+    {
+      "label": "Header",
+      "fields": [
+        {
+          "name": "contactTitle",
+          "label": "Contact Title",
+          "type": "text",
+          "defaultValue": "LIÊN HỆ VỚI CHÚNG TÔI"
+        },
+        {
+          "name": "mainHeading",
+          "label": "Main Heading",
+          "type": "text",
+          "defaultValue": "Mọi thông tin chi tiết xin liên hệ với chúng tôi"
+        }
+      ]
+    },
+    {
+      "label": "Office",
+      "fields": [
+        {
+          "name": "officeLabel",
+          "label": "Office Label",
+          "type": "text",
+          "defaultValue": "Trụ sở"
+        },
+        {
+          "name": "officeAddress",
+          "label": "Office Address",
+          "type": "text",
+          "defaultValue": "Tầng 2, 3, 4, 5 Tháp A tòa nhà Central Point, số 219 phố Trung Kính, phường Yên Hòa, thành phố Hà Nội"
+        }
+      ]
+    },
+    {
+      "label": "Contact Info",
+      "fields": [
+        {
+          "name": "emailLabel",
+          "label": "Email Label",
+          "type": "text",
+          "defaultValue": "Email"
+        },
+        {
+          "name": "emailValue",
+          "label": "Email Value",
+          "type": "text",
+          "defaultValue": "duongcaotoc@tctvec.vn"
+        },
+        {
+          "name": "hotlineLabel",
+          "label": "Hotline Label",
+          "type": "text",
+          "defaultValue": "Hotline"
+        },
+        {
+          "name": "telValue",
+          "label": "Tel",
+          "type": "text",
+          "defaultValue": "84-024-3643 0266"
+        },
+        {
+          "name": "faxValue",
+          "label": "Fax",
+          "type": "text",
+          "defaultValue": "84-024-3643 0270"
+        }
+      ]
+    },
+    {
+      "label": "Website",
+      "fields": [
+        {
+          "name": "websiteLabel",
+          "label": "Website Label",
+          "type": "text",
+          "defaultValue": "Website"
+        },
+        {
+          "name": "site1",
+          "label": "Site 1",
+          "type": "text",
+          "defaultValue": "duongcaotoc.com.vn"
+        },
+        {
+          "name": "site2",
+          "label": "Site 2",
+          "type": "text",
+          "defaultValue": "expressway.com.vn"
+        }
+      ]
+    },
+    {
+      "label": "Camera",
+      "fields": [
+        {
+          "name": "camVideoUrl1",
+          "label": "Cam 1 Video URL",
+          "type": "text",
+          "defaultValue": "https://res.cloudinary.com/dvaoj8ssp/video/upload/v1770092554/602445_Cities_City_3840x2160_dzefxw.mp4"
+        },
+        {
+          "name": "camVideoUrl2",
+          "label": "Cam 2 Video URL",
+          "type": "text",
+          "defaultValue": "https://res.cloudinary.com/dvaoj8ssp/video/upload/v1770092554/602445_Cities_City_3840x2160_dzefxw.mp4"
+        },
+        {
+          "name": "camVideoUrl3",
+          "label": "Cam 3 Video URL",
+          "type": "text",
+          "defaultValue": "https://res.cloudinary.com/dvaoj8ssp/video/upload/v1770092554/602445_Cities_City_3840x2160_dzefxw.mp4"
+        },
+        {
+          "name": "camVideoUrl4",
+          "label": "Cam 4 Video URL",
+          "type": "text",
+          "defaultValue": "https://res.cloudinary.com/dvaoj8ssp/video/upload/v1770092554/602445_Cities_City_3840x2160_dzefxw.mp4"
+        },
+        {
+          "name": "camVideoUrl5",
+          "label": "Cam 5 Video URL",
+          "type": "text",
+          "defaultValue": "https://res.cloudinary.com/dvaoj8ssp/video/upload/v1770092554/602445_Cities_City_3840x2160_dzefxw.mp4"
+        },
+        {
+          "name": "camVideoUrl6",
+          "label": "Cam 6 Video URL",
+          "type": "text",
+          "defaultValue": "https://res.cloudinary.com/dvaoj8ssp/video/upload/v1770092554/602445_Cities_City_3840x2160_dzefxw.mp4"
+        }
+      ]
+    },
+    {
+      "label": "Social",
+      "fields": [
+        {
+          "name": "followLabel",
+          "label": "Follow Label",
+          "type": "text",
+          "defaultValue": "Theo dõi chúng tôi"
+        },
+        {
+          "name": "facebookUrl",
+          "label": "Facebook URL",
+          "type": "text",
+          "defaultValue": "https://www.facebook.com/VietnamExpresswayCorporation/?ref=embed_page#"
+        },
+        {
+          "name": "youtubeUrl",
+          "label": "YouTube URL",
+          "type": "text",
+          "defaultValue": "https://www.youtube.com/results?search_query=TỔNG+CÔNG+TY+ĐẦU+TƯ+PHÁT+TRIỂN+ĐƯỜNG+CAO+TỐC+VIỆT+NAM+(VEC)"
+        }
+      ]
+    }
+  ]
+}

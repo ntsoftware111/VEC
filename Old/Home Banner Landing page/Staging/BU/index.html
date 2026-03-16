@@ -1,0 +1,68 @@
+<style>
+   :root {
+  --BannerSlide1: url('${configuration.SlideBanner1}');
+  --BannerSlide2: url('${configuration.SlideBanner2}');
+	--BannerSlide3: url('${configuration.SlideBanner3}');
+	--BannerSlide4: url('${configuration.SlideBanner4}');
+ }
+</style>
+
+<div class="fragment_3029">
+	<!-- ============================== HOME BANNER ============================== -->
+  <div class="hero-slider">
+    <div class="slide-item">
+      <!-- Content -->
+      <div class="content-wrapper">
+        <div class="z-10 flex items-center hero-slide-content content-slide-1 " data-lfr-background-image="true">
+          <div class="vec_Consultant">${configuration.Title1}</div>
+          <div class="vec_title"><span class="vec_title_item">${configuration.TitleSecond1}</span></div>          
+        </div>
+
+        <div class="z-10 flex items-center hero-slide-content content-slide-2" data-lfr-background-image="true">
+          <div class="vec_Consultant">${configuration.Title2}</div>
+           <div class="vec_title"><span class="vec_title_item">${configuration.TitleSecond2}</span></div>
+        </div>
+
+        <div class="z-10 flex items-center hero-slide-content content-slide-3">
+          <div class="vec_Consultant">${configuration.Title3}</div>
+           <div class="vec_title"><span class="vec_title_item">${configuration.TitleSecond3}</span></div>
+        </div>
+
+        <div class="z-10 flex items-center hero-slide-content content-slide-4">
+          <div class="vec_Consultant">${configuration.Title4}</div>
+           <div class="vec_title"><span class="vec_title_item">${configuration.TitleSecond4}</span></div>
+        </div>
+      </div>
+
+      <!-- Mũi tên Previous -->
+      <button class="slider-arrow slider-prev" id="slider_prev">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+
+      <!-- Mũi tên Next -->
+      <button class="slider-arrow slider-next" id="slider_next">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+
+      <!-- Features Bar -->
+      <div class="features-bar">
+        <div class="container mx-auto px-4 py-6">
+          <div class="flex gap-4 text-white text-center feature-items-wrapper">
+            <div class="feature-item slide-1">
+              <p class="text-xs md:text-sm opacity-90">${configuration.Desciption1}</p>
+            </div>
+            <div class="feature-item slide-2">
+              <p class="text-xs md:text-sm opacity-90">${configuration.Desciption2}</p>
+            </div>
+            <div class="feature-item slide-3">
+              <p class="text-xs md:text-sm opacity-90">${configuration.Desciption3}</p>
+            </div>
+            <div class="feature-item slide-4">
+              <p class="text-xs md:text-sm opacity-90">${configuration.Desciption4}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

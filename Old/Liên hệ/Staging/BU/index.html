@@ -1,0 +1,218 @@
+<#-- Định nghĩa các biến để dễ dàng thay đổi nội dung nếu cần -->
+<#assign contactTitle = "LIÊN HỆ VỚI CHÚNG TÔI">
+<#assign mainHeading = "Mọi thông tin chi tiết xin liên hệ với chúng tôi">
+<#assign officeLabel = "Trụ sở">
+<#assign officeAddress = "Tầng 2, 3, 4, 5 Tháp A tòa nhà Central Point, số 219 phố Trung Kính, phường Yên Hòa, thành phố Hà Nội">
+<#assign emailLabel = "Email">
+<#assign emailValue = "duongcaotoc@tctvec.vn">
+<#assign hotlineLabel = "Hotline">
+<#assign telValue = "84-024-3643 0266">
+<#assign faxValue = "84-024-3643 0270">
+<#assign websiteLabel = "Website">
+<#assign site1 = "duongcaotoc.com.vn">
+<#assign site2 = "expressway.com.vn">
+<#assign followLabel = "Theo dõi chúng tôi">
+
+<style>
+    /* CSS Styles */
+    .contact-container {
+        font-family: "Inter", sans-serif !important;
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 20px;
+        color: #333;
+        line-height: 1.6;
+    }
+
+    /* Header Section */
+    .contact-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
+    }
+
+    .red-arrow {
+        width: 0;
+        height: 0;
+        border-top: 8px solid transparent;
+        border-bottom: 8px solid transparent;
+        border-left: 12px solid #e31b23;
+        margin-right: 15px;
+    }
+
+    .sub-title {
+        color: #e31b23;
+        font-weight: 500;
+        text-transform: uppercase;
+        font-size: 15px;
+        letter-spacing: 0.5px;
+    }
+
+    .main-heading {
+        font-size: 50.6px;
+        font-weight: 700;
+        margin: 0 0 40px 0;
+        line-height: 1.2;
+        color: #222;
+    }
+
+    /* Address Section */
+    .office-section {
+        margin-bottom: 30px;
+    }
+
+    .label-bold {
+        font-weight: bold;
+        font-size: 18px;
+        display: block;
+        margin-bottom: 8px;
+        color: #1a1a1a;
+    }
+
+    .address-text {
+        color: #1E1E1E;
+        font-size: 14px;
+        max-width: 850px;
+    }
+	
+	@media (max-width: 767px) {
+    .info-grid {
+        /* Chia thành 2 cột bằng nhau */
+        grid-template-columns: repeat(2, 1fr); 
+    }
+}
+	@media (min-width: 768px) {
+    .grid-container {
+        /* Chia thành 3 cột bằng nhau cho hàng dưới */
+        grid-template-columns: repeat(3, 1fr); 
+    }
+
+    .office-section {
+        /* Cho phần tử 1 chiếm toàn bộ chiều ngang của 3 cột */
+        grid-column: 1 / span 3; 
+    }
+}
+
+    /* Info Grid (Email, Hotline, Website) */
+    .info-grid {
+        display: grid;
+        gap: 30px;
+        margin-bottom: 40px;
+    }
+
+    .info-item p {
+        margin: 5px 0;
+        font-size: 14px;
+        color: #1E1E1E;
+    }
+
+    /* Divider */
+    .divider {
+        border: none;
+        border-top: 1px solid #eee;
+        margin-bottom: 30px;
+    }
+
+    /* Social Section */
+    .social-section {
+        display: flex;
+        align-items: center;
+    }
+
+    .social-label {
+        font-weight: 700;
+        font-size: 18px;
+        margin-right: 25px;
+    }
+
+    .social-icons {
+        display: flex;
+        gap: 15px;
+    }
+
+    .icon-circle {
+        width: 40px;
+        height: 40px;
+        background-color: #e31b23;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        text-decoration: none;
+        transition: opacity 0.3s;
+    }
+
+    .icon-circle:hover {
+        opacity: 0.8;
+    }
+
+    /* Responsive */
+	  @media (min-width: 768px) and (max-width: 1024px){
+	     .contact-container .header-title-desktop{display: none;}
+	  }
+	
+    @media (max-width: 767px) {
+        .main-heading { font-size: 30px; }
+        .info-grid { grid-template-columns: 1fr; gap: 20px; }
+			.contact-container{margin: 0 !important;}
+			.contact-container .header-title-desktop{display: none;}
+			.office-section{margin-bottom: 0px !important;}
+			.info-grid{
+			   grid-template-columns: repeat(2, 1fr);
+			}
+    }
+	
+	  
+</style>
+
+<div class="contact-container">
+    <div class="contact-header header-title-desktop">
+        <div class="red-arrow"></div>
+        <span class="sub-title">${contactTitle}</span>
+    </div>
+    <h1 class="main-heading header-title-desktop">${mainHeading}</h1>
+
+    <div class="info-grid">
+			  <div class="info-item office-section">
+            <span class="label-bold">${officeLabel}</span>
+            <div class="address-text">${officeAddress}</div>
+        </div>  
+			
+        <div class="info-item">
+            <span class="label-bold">${emailLabel}</span>
+            <a href="mailto:${emailValue}">${emailValue}</a>
+        </div>
+
+        <div class="info-item">
+            <span class="label-bold">${hotlineLabel}</span>
+            <p>Tel: ${telValue}</p>
+            <p>Fax: ${faxValue}</p>
+        </div>
+
+        <div class="info-item">
+            <span class="label-bold">${websiteLabel}</span>
+            <a href="https://${site1}">${site1}</a>
+            <a href="https://${site2}">${site2}</a>
+        </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="social-section">
+        <span class="social-label">${followLabel}</span>
+        <div class="social-icons">
+            <a href="https://www.facebook.com/VietnamExpresswayCorporation/?ref=embed_page#" class="icon-circle">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="40" height="40" rx="20" fill="#E31C2A"/>
+                    <path d="M23.7188 20.5H21.375V27.5H18.25V20.5H15.6875V17.625H18.25V15.4062C18.25 12.9062 19.75 11.5 22.0312 11.5C23.125 11.5 24.2812 11.7188 24.2812 11.7188V14.1875H23C21.75 14.1875 21.375 14.9375 21.375 15.75V17.625H24.1562L23.7188 20.5Z" fill="white"/>
+                </svg>
+            </a>
+            <a href="https://www.youtube.com/results?search_query=T%E1%BB%94NG+C%C3%94NG+TY+%C4%90%E1%BA%A6U+T%C6%AF+PH%C3%81T+TRI%E1%BB%82N+%C4%90%C6%AF%E1%BB%9CNG+CAO+T%E1%BB%90C+VI%E1%BB%86T+NAM+(VEC)" class="icon-circle">
+                <svg width="44" height="39" viewBox="0 0 44 39" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M30.1562 14.9062C30.5312 16.2188 30.5312 19.0312 30.5312 19.0312C30.5312 19.0312 30.5312 21.8125 30.1562 23.1562C29.9688 23.9062 29.375 24.4688 28.6562 24.6562C27.3125 25 22 25 22 25C22 25 16.6562 25 15.3125 24.6562C14.5938 24.4688 14 23.9062 13.8125 23.1562C13.4375 21.8125 13.4375 19.0312 13.4375 19.0312C13.4375 19.0312 13.4375 16.2188 13.8125 14.9062C14 14.1562 14.5938 13.5625 15.3125 13.375C16.6562 13 22 13 22 13C22 13 27.3125 13 28.6562 13.375C29.375 13.5625 29.9688 14.1562 30.1562 14.9062ZM20.25 21.5625L24.6875 19.0312L20.25 16.5V21.5625Z" fill="white"/>
+                </svg>
+            </a>
+        </div>
+    </div>
+</div>
